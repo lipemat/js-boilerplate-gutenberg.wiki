@@ -33,3 +33,5 @@ This package will automatically detect the root JSON URL if one of the following
 2. `window.wpApiSettings.root` available. Found in most areas of the WP Admin.
 3. `ajaxurl` used to determine the site path. Found in virtually all areas of the WP Admin.
 
+If none of that is possible, use `setInitialRootURL` to pass the root or you will receive an error.
+
