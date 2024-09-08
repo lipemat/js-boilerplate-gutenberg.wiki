@@ -26,3 +26,10 @@ setInitialNonce( CORE_CONFIG.restNonce );
 * Authentication will work the same as it did with `apiFetch`.
 * All the previously existing helper methods for working with nonces and root URL etc will continue to work as before.
 
+### Specify the wp-json root URL.
+
+This package will automatically detect the root JSON URL if one of the following is available.
+1. `<link rel="https://api.w.org/" href="<root url>">` in the document. Typically on the front end of the site.
+2. `window.wpApiSettings.root` available. Found in most areas of the WP Admin.
+3. `ajaxurl` used to determine the site path. Found in virtually all areas of the WP Admin.
+
