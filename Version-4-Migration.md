@@ -26,7 +26,7 @@ setInitialNonce( CORE_CONFIG.restNonce );
 * Authentication will work the same as it did with `apiFetch`.
 * All the previously existing helper methods for working with nonces and root URL etc will continue to work as before.
 
-### Specify the wp-json root URL.
+## REST Root URL Not Always Auto Included
 
 This package will automatically detect the root JSON URL if one of the following is available.
 1. `<link rel="https://api.w.org/" href="<root url>">` in the document. Typically on the front end of the site.
@@ -34,5 +34,11 @@ This package will automatically detect the root JSON URL if one of the following
    1. Enqueued when any script on the page has 'wp-api-request' as a dependency. See `wp_default_scripts`
    2. Better to use `setInitalRootURL` then to enqueue 'wp-api-request` on a page which does not already have it.
 
-If none of that is possible, use `setInitialRootURL` to pass the root or you will receive an error.
+If none of that is possible, use `setInitialRootURL` to pass the root or you will receive an error. Really, best practice is to always call `setInititalRootURL` for full control.
+
+## Limitation
+
+Version 4 will not support sending REST requests to servers which do not support HTTP/2 for basically anything but `GET` requests. Supporting HTTP/1 requires an extra middleware and header negotiation which is intentionally left out to reduce bloat.
+
+If you need to support HTTP/1, you're probably better off using `@wordpress/api-fetch` or open an issue on this repository to discuss the use case. 
 
