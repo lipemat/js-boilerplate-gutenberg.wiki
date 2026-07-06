@@ -8,7 +8,8 @@ package's REST/util API **without installing any `@wordpress/*` package**.
 | ------ | --------- | --------- |
 | `autoloadBlocks`, `autoloadPlugins`, `autoloadFormats`, `autoload`, `PluginModule` | `@lipemat/js-boilerplate-gutenberg` | `@lipemat/js-boilerplate-gutenberg/autoload` |
 | `usePostMeta`, `useTerms` | `@lipemat/js-boilerplate-gutenberg` | `@lipemat/js-boilerplate-gutenberg/hooks` |
-| Everything else (`wpapi`, `setRootURL`, `addQueryArgs`, `setNonce`, …) | `@lipemat/js-boilerplate-gutenberg` | `@lipemat/js-boilerplate-gutenberg` *(unchanged)* |
+| `url` helpers (`getQueryArg`, `getQueryArgs`, `getQueryString`, `addQueryArgs`, `getFragment`, `buildQueryString`, `QueryArgs`) and `string` helpers (`addLeadingSlash`, `addTrailingSlash`, `removeLeadingSlash`, `removeTrailingSlash`) | `@lipemat/js-boilerplate-gutenberg` | `@lipemat/js-helpers` |
+| Everything else (`wpapi`, `setRootURL`, `setNonce`, …) | `@lipemat/js-boilerplate-gutenberg` | `@lipemat/js-boilerplate-gutenberg` *(unchanged)* |
 
 ## Why
 
@@ -40,11 +41,34 @@ In v5:
 + import {usePostMeta, useTerms} from '@lipemat/js-boilerplate-gutenberg/hooks';
 ```
 
-### 3. Everything else
+### 3. URL & string helpers moved to `@lipemat/js-helpers`
+
+The `url` and `string` helpers are no longer part of this package. They now live
+in the framework-agnostic [`@lipemat/js-helpers`](https://www.npmjs.com/package/@lipemat/js-helpers)
+package, which is where shared, WordPress-independent utilities are maintained.
+
+```diff
+- import {getQueryArg, addQueryArgs, addTrailingSlash} from '@lipemat/js-boilerplate-gutenberg';
++ import {getQueryArg, addQueryArgs, addTrailingSlash} from '@lipemat/js-helpers';
+```
+
+Install the package if you use any of these helpers:
+
+```bash
+yarn add @lipemat/js-helpers
+```
+
+Moved exports:
+
+- `url`: `getQueryArg`, `getQueryArgs`, `getQueryString`, `addQueryArgs`, `getFragment`, `buildQueryString`, and the `QueryArgs` type.
+- `string`: `addLeadingSlash`, `addTrailingSlash`, `removeLeadingSlash`, `removeTrailingSlash`.
+
+The implementations are unchanged — only the import path moved.
+
+### 4. Everything else
 
 No change. `wpapi`, `setRootURL`, `restoreRootURL`, `setInitialRootURL`,
 `fetchHandler`, `getAuthorizationUrl`, `maybeRefreshNonce`, the `authorize`
-helpers, the `url` helpers (`getQueryArg`, `addQueryArgs`, …), the `string`
 helpers, the `nonce` helpers, and `keysOf` / `entriesOf` all continue to import
 from the package root.
 
@@ -66,6 +90,9 @@ Use `getBrowsersList` from the `@lipemat/js-boilerplate-shared/helpers/browsersl
 - `/hooks` → `@wordpress/data`
 
 If you do not import those subpaths, you no longer need those packages installed.
+
+The `url` and `string` helpers now come from `@lipemat/js-helpers` — add it to
+your dependencies if you import any of them (see section 3).
 
 ## Notes
 
